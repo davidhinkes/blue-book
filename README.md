@@ -20,7 +20,7 @@ Blue Book runs on Cloudflare Workers with a D1 database, deployed by
 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
 Agents never handle Cloudflare credentials. The owner does this setup once:
 
-1. **Create the database:** `npx wrangler d1 create blue-book` (or in the
+1. **Create the database:** done (`blue-book`, ID in `wrangler.jsonc`). To recreate: `npx wrangler d1 create blue-book` (or in the
    dashboard: Storage & Databases → D1 → Create). Put its ID in
    `wrangler.jsonc` under `d1_databases[0].database_id`. The ID is not a
    secret.
