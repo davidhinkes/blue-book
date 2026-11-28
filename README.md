@@ -24,7 +24,8 @@ Agents never handle Cloudflare credentials. The owner does this setup once:
    dashboard: Storage & Databases → D1 → Create). Put its ID in
    `wrangler.jsonc` under `d1_databases[0].database_id`. The ID is not a
    secret.
-2. **Connect the repo:** in the Cloudflare dashboard, go to Workers & Pages →
+2. **Connect the repo:** done. Production is `https://blue-book.david-hinkes.workers.dev`. To redo it,
+   in the Cloudflare dashboard, go to Workers & Pages →
    Create → Import a repository, choose `davidhinkes/blue-book`, and use:
    - Production branch: `main`
    - Build command: `npm ci`
@@ -39,7 +40,7 @@ run migrations (see `docs/design.md` §10a).
 
 In claude.ai: Settings → Connectors → Add custom connector.
 
-- **URL:** `https://blue-book.<your-subdomain>.workers.dev/mcp`
+- **URL:** `https://blue-book.david-hinkes.workers.dev/mcp`
 - **Authentication:** none
 
 Then, in any chat, say "I want to practice essay writing". Claude will offer
