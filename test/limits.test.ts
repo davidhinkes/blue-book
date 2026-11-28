@@ -5,9 +5,7 @@ describe("validateCreate", () => {
   it("enforces prompt 1–5000 and title ≤200, defaults title", () => {
     expect(validateCreate({ prompt: "" }).ok).toBe(false);
     expect(validateCreate({ prompt: "x".repeat(5001) }).ok).toBe(false);
-    expect(validateCreate({ prompt: "p", title: "t".repeat(201) }).ok).toBe(
-      false,
-    );
+    expect(validateCreate({ prompt: "p", title: "t".repeat(201) }).ok).toBe(false);
     expect(validateCreate({ prompt: "p" })).toEqual({
       ok: true,
       prompt: "p",

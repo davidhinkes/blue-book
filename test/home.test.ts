@@ -7,9 +7,7 @@ describe("home and fallbacks", () => {
     const res = await exports.default.fetch("https://example.com/");
     expect(res.status).toBe(200);
     expect(res.headers.get("x-robots-tag")).toBe("noindex");
-    expect(res.headers.get("content-security-policy")).toContain(
-      "default-src 'none'",
-    );
+    expect(res.headers.get("content-security-policy")).toContain("default-src 'none'");
     expect(res.headers.get("referrer-policy")).toBe("no-referrer");
     expect(await res.text()).toContain("Blue Book");
   });

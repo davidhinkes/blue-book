@@ -13,14 +13,8 @@ describe("parseEssayId", () => {
   it.each([
     ["abcdefghijklmnopqrstuvwxyz", "abcdefghijklmnopqrstuvwxyz"],
     ["  ABCDEFGHIJKLMNOPQRSTUVWXYZ ", "abcdefghijklmnopqrstuvwxyz"],
-    [
-      "https://blue-book.x.workers.dev/e/abcdefghijklmnopqrstuvwxyz",
-      "abcdefghijklmnopqrstuvwxyz",
-    ],
-    [
-      "https://h/e/ABCDEFGHIJKLMNOPQRSTUVWXYZ/?x=1#f",
-      "abcdefghijklmnopqrstuvwxyz",
-    ],
+    ["https://blue-book.x.workers.dev/e/abcdefghijklmnopqrstuvwxyz", "abcdefghijklmnopqrstuvwxyz"],
+    ["https://h/e/ABCDEFGHIJKLMNOPQRSTUVWXYZ/?x=1#f", "abcdefghijklmnopqrstuvwxyz"],
     ["HTTPS://H/E/ABCDEFGHIJKLMNOPQRSTUVWXYZ/", "abcdefghijklmnopqrstuvwxyz"],
   ])("parses %s", (input, out) => {
     expect(parseEssayId(input)).toBe(out);
