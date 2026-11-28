@@ -11,8 +11,7 @@ export function validateCreate(input: {
   title?: string;
 }): { ok: true; prompt: string; title: string } | Invalid {
   const { prompt } = input;
-  if (prompt.trim().length === 0)
-    return { ok: false, error: "The prompt is empty." };
+  if (prompt.trim().length === 0) return { ok: false, error: "The prompt is empty." };
   if (prompt.length > MAX_PROMPT) {
     return {
       ok: false,
@@ -29,13 +28,9 @@ export function validateCreate(input: {
   return { ok: true, prompt, title };
 }
 
-export function validateText(
-  text: unknown,
-): { ok: true; text: string } | Invalid {
-  if (typeof text !== "string")
-    return { ok: false, error: "The essay is missing." };
-  if (text.trim().length === 0)
-    return { ok: false, error: "The essay is empty." };
+export function validateText(text: unknown): { ok: true; text: string } | Invalid {
+  if (typeof text !== "string") return { ok: false, error: "The essay is missing." };
+  if (text.trim().length === 0) return { ok: false, error: "The essay is empty." };
   if (text.length > MAX_TEXT) {
     return {
       ok: false,

@@ -44,10 +44,7 @@ function fromRow(row: EssayRow): Essay {
 }
 
 async function readRow(db: D1Database, id: string): Promise<EssayRow | null> {
-  return db
-    .prepare("SELECT * FROM essays WHERE id = ?")
-    .bind(id)
-    .first<EssayRow>();
+  return db.prepare("SELECT * FROM essays WHERE id = ?").bind(id).first<EssayRow>();
 }
 
 export async function createEssay(
@@ -75,25 +72,16 @@ export async function createEssay(
 }
 
 /** Returns null when the essay is missing or expired. */
-export async function getEssay(
-  db: D1Database,
-  id: string,
-  now: Date,
-): Promise<Essay | null> {
+export async function getEssay(db: D1Database, id: string, now: Date): Promise<Essay | null> {
   const row = await readRow(db, id);
   if (!row || row.expires_at <= now.toISOString()) return null;
   return fromRow(row);
 }
 
-function validStartedAt(
-  startedAt: string | null,
-  createdAt: string,
-  now: Date,
-): string | null {
+function validStartedAt(startedAt: string | null, createdAt: string, now: Date): string | null {
   if (startedAt === null) return null;
   const t = Date.parse(startedAt);
-  if (Number.isNaN(t) || t < Date.parse(createdAt) || t > now.getTime())
-    return null;
+  if (Number.isNaN(t) || t < Date.parse(createdAt) || t > now.getTime()) return null;
   return new Date(t).toISOString();
 }
 
@@ -126,10 +114,7 @@ export async function submitEssay(
   };
 }
 
-export async function deleteExpired(
-  db: D1Database,
-  now: Date,
-): Promise<number> {
+export async function deleteExpired(db: D1Database, now: Date): Promise<number> {
   const result = await db
     .prepare("DELETE FROM essays WHERE expires_at <= ?")
     .bind(now.toISOString())
