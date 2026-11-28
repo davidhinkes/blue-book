@@ -1,5 +1,6 @@
 import { htmlResponse, layout } from "./html";
 import { parseEssayId } from "./ids";
+import { handleMcp } from "./mcp";
 import { renderNotFoundPage, renderSubmittedPage, renderWritePage } from "./page";
 import { deleteExpired, getEssay } from "./store";
 import { handleSubmit } from "./submit";
@@ -15,6 +16,8 @@ export async function route(request: Request, env: Env, now: Date): Promise<Resp
       ),
     );
   }
+
+  if (url.pathname === "/mcp") return handleMcp(request, env, now);
 
   const pageMatch = /^\/e\/([^/]+)\/?$/.exec(url.pathname);
   if (pageMatch && request.method === "GET") {
