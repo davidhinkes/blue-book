@@ -2,6 +2,7 @@ import { htmlResponse, layout } from "./html";
 import { parseEssayId } from "./ids";
 import { renderNotFoundPage, renderSubmittedPage, renderWritePage } from "./page";
 import { deleteExpired, getEssay } from "./store";
+import { handleSubmit } from "./submit";
 
 export async function route(request: Request, env: Env, now: Date): Promise<Response> {
   const url = new URL(request.url);
@@ -21,6 +22,11 @@ export async function route(request: Request, env: Env, now: Date): Promise<Resp
     const essay = id ? await getEssay(env.DB, id, now) : null;
     if (!essay) return htmlResponse(renderNotFoundPage(), 404);
     return htmlResponse(essay.text === null ? renderWritePage(essay) : renderSubmittedPage(essay));
+  }
+
+  const submitMatch = /^\/e\/([^/]+)\/submit\/?$/.exec(url.pathname);
+  if (submitMatch) {
+    return handleSubmit(request, env, parseEssayId(submitMatch[1] ?? ""), now);
   }
 
   return htmlResponse(layout("Not found", "<p>Not found.</p>"), 404);
