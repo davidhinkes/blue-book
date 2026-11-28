@@ -39,6 +39,8 @@ is wrong, change it in a PR. Don't just ignore it.
   - Node version pinned in `.nvmrc`.
   - Lint and format: Biome (`npm run check`).
   - Tests: Vitest with `@cloudflare/vitest-plugin` (`npm test`).
+  - Browser tests: Playwright, Chromium only (`npm run e2e`). They start
+    `wrangler dev` themselves and live in `e2e/`.
   - Typecheck: `tsc --noEmit` (`npm run typecheck`).
 - Keep dependencies minimal. Every new runtime dependency needs a sentence in
   the PR description saying why the platform or the standard library isn't
