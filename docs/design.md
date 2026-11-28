@@ -329,10 +329,27 @@ Accepted risk: it's open. **[owner]** Mitigations that cost almost nothing:
   **[design call]**
 - **Local development** uses `wrangler dev` with a local D1. There is no
   separate staging environment. **[design call]**
-- **Deploys happen automatically on merge to `main`** via a GitHub Actions
-  workflow using a Cloudflare API token stored as a repo secret. The owner
-  creates the token and secret once. Agents never handle the token directly.
-  D1 migrations run in the same workflow before the deploy. **[owner]**
+- **Deploys use Cloudflare Workers Builds** (Cloudflare's built-in Git
+  integration), not GitHub Actions. **[owner]** The owner connects this repo
+  to the Worker once in the Cloudflare dashboard. No Cloudflare token lives in
+  GitHub, and agents never handle Cloudflare credentials.
+  - **Production:** every push to `main` (i.e. every merged PR) builds and
+    deploys automatically. Deploy command:
+    `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
+    (the binding name `DB` is illustrative). **[owner: auto-deploy on merge]**
+  - **Previews:** every push to any other branch uploads a non-production
+    version with its own preview URL (`npx wrangler versions upload`).
+    Agents use it to check their change live before merging. Preview builds
+    **never** run migrations. **[design call]**
+  - **Caveat:** preview versions share the production D1 database. That's
+    acceptable because essays are throwaway, but it means migrations must be
+    backward-compatible with the code currently on `main` (add columns and
+    tables; don't rename or drop them in the same PR that stops using them).
+    **[design call]**
+- **Rollback:** `wrangler rollback` or the dashboard restores the previous
+  version. D1 migrations are not rolled back automatically.
+- **GitHub Actions runs checks only** (typecheck, lint, tests; §11). It never
+  deploys. **[design call]**
 - The connector URL (`https://<worker>.workers.dev/mcp`) is recorded in the
   README once it exists.
 
@@ -382,6 +399,7 @@ coming in a separate document, to be written next.
 | 2026-11-28 | Initial design (this document) approved | owner + design |
 | 2026-11-28 | Hosting: Cloudflare Workers + D1 (owner has Cloudflare and Railway accounts; Railway is the fallback) | owner |
 | 2026-11-28 | Auto-deploy to production on merge to `main` | owner |
+| 2026-11-28 | Deploy via Cloudflare Workers Builds (per-branch previews); GitHub Actions for checks only | owner |
 
 ## 13. Left to the builder
 
