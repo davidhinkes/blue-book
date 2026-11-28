@@ -403,6 +403,7 @@ the owner) live in [`AGENTS.md`](../AGENTS.md) at the repo root.
 | 2026-11-28 | Deploy via Cloudflare Workers Builds (per-branch previews); GitHub Actions for checks only | owner |
 | 2026-11-28 | Language: idiomatic TypeScript. Go was considered (owner's preference) but is only reachable on Workers via WebAssembly or paid Containers; staying on Workers won. | owner |
 | 2026-11-28 | Development rules adopted in `AGENTS.md` | owner + design |
+| 2026-11-28 | MCP library: official `@modelcontextprotocol/sdk` with `WebStandardStreamableHTTPServerTransport`, stateless (fresh server per request), JSON responses. Chosen over Cloudflare's `agents` package to keep dependencies minimal. | builder |
 
 ## 13. Left to the builder
 
