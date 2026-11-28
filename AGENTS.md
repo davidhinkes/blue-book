@@ -38,7 +38,7 @@ is wrong, change it in a PR. Don't just ignore it.
   - Package manager: `npm`. Commit `package-lock.json`.
   - Node version pinned in `.nvmrc`.
   - Lint and format: Biome (`npm run check`).
-  - Tests: Vitest with `@cloudflare/vitest-pool-workers` (`npm test`).
+  - Tests: Vitest with `@cloudflare/vitest-plugin` (`npm test`).
   - Typecheck: `tsc --noEmit` (`npm run typecheck`).
 - Keep dependencies minimal. Every new runtime dependency needs a sentence in
   the PR description saying why the platform or the standard library isn't
