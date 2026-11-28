@@ -9,7 +9,7 @@
     {
       "binding": "DB",
       "database_name": "blue-book",
-      "database_id": "REPLACE_WITH_D1_ID",
+      "database_id": "3d06e59b-db9c-4236-9b51-43e86183c075",
       "migrations_dir": "migrations"
     }
   ],
