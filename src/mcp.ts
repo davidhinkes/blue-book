@@ -83,6 +83,10 @@ function buildServer(env: Env, origin: string, now: Date): McpServer {
 
 /** Stateless MCP over Streamable HTTP: a fresh server and transport per request. */
 export async function handleMcp(request: Request, env: Env, now: Date): Promise<Response> {
+  // Stateless: there is no server-to-client stream (GET) or session to end (DELETE).
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+  }
   const server = buildServer(env, new URL(request.url).origin, now);
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,

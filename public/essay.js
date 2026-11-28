@@ -89,6 +89,18 @@
     }, 500);
   });
 
+  // Save immediately when the page is hidden or closed, so no keystrokes are lost
+  // to the autosave delay.
+  let submitted = false;
+  function saveNow() {
+    clearTimeout(saveTimer);
+    if (!submitted) store(DRAFT_KEY, textarea.value);
+  }
+  addEventListener("pagehide", saveNow);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveNow();
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     hideError();
@@ -112,6 +124,7 @@
         body: JSON.stringify({ text, started_at: load(STARTED_KEY) }),
       });
       if (res.ok || res.status === 409) {
+        submitted = true;
         clearDraft();
         location.reload();
         return;
