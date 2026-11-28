@@ -19,7 +19,7 @@ is wrong, change it in a PR. Don't just ignore it.
 - PR titles start with a type: `feat:`, `fix:`, `test:`, `refactor:`,
   `chore:`, `docs:`, or `design:` (any change to `docs/design.md`).
 - PR descriptions say **what** changed, **why**, and **how you verified it**
-  (tests run, preview URL checked).
+  (tests run, page checked locally).
 - Keep PRs small. If a PR is doing two things, split it.
 - **You may merge your own PR** when:
   - all required checks are green,
@@ -55,8 +55,9 @@ is wrong, change it in a PR. Don't just ignore it.
 - **The aid-suppression attributes on the essay page (design §8) are covered
   by a test that fails if any one of them is removed.** This is the product's
   core promise. Never weaken that test to make something else pass.
-- For changes to the essay page, open the branch's Workers Builds preview URL
-  and check it in a real browser before merging. Note this in the PR.
+- For changes to the essay page, run it locally (`npm run dev`) and check it
+  in a real browser before merging, in addition to `npm run e2e`. Note this in
+  the PR. There are no preview deployments.
 - Never skip, disable, or loosen a test to get to green.
 
 ## Database
@@ -64,7 +65,7 @@ is wrong, change it in a PR. Don't just ignore it.
 - Schema changes are new numbered D1 migration files. Never edit a migration
   that has merged.
 - Migrations must be backward-compatible with the code currently on `main`,
-  because preview builds share the production database (design §10a).
+  because they're applied just before the new code goes live (design §10a).
 
 ## Keeping the docs true
 

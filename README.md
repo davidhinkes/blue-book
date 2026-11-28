@@ -30,11 +30,10 @@ Agents never handle Cloudflare credentials. The owner does this setup once:
    - Production branch: `main`
    - Build command: `npm ci`
    - Deploy command: `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
-   - Non-production branch deploy command: `npx wrangler versions upload`
+   - Builds for non-production branches: **off**
 
-After that, every merge to `main` deploys to production, and every other
-branch gets a preview URL. Previews share the production database and never
-run migrations (see `docs/design.md` §10a).
+After that, every merge to `main` deploys to production. There are no preview
+builds (see `docs/design.md` §10a).
 
 ## Using with Claude
 

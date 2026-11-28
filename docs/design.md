@@ -337,13 +337,12 @@ Accepted risk: it's open. **[owner]** Mitigations that cost almost nothing:
     deploys automatically. Deploy command:
     `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
     (the binding name `DB` is illustrative). **[owner: auto-deploy on merge]**
-  - **Previews:** every push to any other branch uploads a non-production
-    version with its own preview URL (`npx wrangler versions upload`).
-    Agents use it to check their change live before merging. Preview builds
-    **never** run migrations. **[design call]**
-  - **Caveat:** preview versions share the production D1 database. That's
-    acceptable because essays are throwaway, but it means migrations must be
-    backward-compatible with the code currently on `main` (add columns and
+  - **No preview builds.** Builds for non-production branches are turned
+    off. Agents check page changes locally with `wrangler dev` and the
+    Playwright browser tests before merging. **[owner]**
+  - **Migrations stay backward-compatible:** the deploy command applies
+    migrations a moment before the new code goes live, so the code currently
+    on `main` must keep working against the new schema (add columns and
     tables; don't rename or drop them in the same PR that stops using them).
     **[design call]**
 - **Rollback:** `wrangler rollback` or the dashboard restores the previous
@@ -401,6 +400,7 @@ the owner) live in [`AGENTS.md`](../AGENTS.md) at the repo root.
 | 2026-11-28 | Hosting: Cloudflare Workers + D1 (owner has Cloudflare and Railway accounts; Railway is the fallback) | owner |
 | 2026-11-28 | Auto-deploy to production on merge to `main` | owner |
 | 2026-11-28 | Deploy via Cloudflare Workers Builds (per-branch previews); GitHub Actions for checks only | owner |
+| 2026-11-28 | Preview builds dropped: production-only Workers Builds; agents verify page changes locally | owner |
 | 2026-11-28 | Language: idiomatic TypeScript. Go was considered (owner's preference) but is only reachable on Workers via WebAssembly or paid Containers; staying on Workers won. | owner |
 | 2026-11-28 | Development rules adopted in `AGENTS.md` | owner + design |
 | 2026-11-28 | MCP library: official `@modelcontextprotocol/sdk` with `WebStandardStreamableHTTPServerTransport`, stateless (fresh server per request), JSON responses. Chosen over Cloudflare's `agents` package to keep dependencies minimal. | builder |
