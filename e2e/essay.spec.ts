@@ -96,3 +96,15 @@ test("desktop does not see the touch warning", async ({ page, request }) => {
   await page.goto(`/e/${id}`);
   await expect(page.locator("#touch-warning")).toBeHidden();
 });
+
+test("typing is saved when leaving the page before the autosave delay", async ({
+  page,
+  request,
+}) => {
+  const id = await createEssay(request);
+  await page.goto(`/e/${id}`);
+  await page.locator("#essay-text").fill("Last words");
+  await page.goto("about:blank");
+  await page.goto(`/e/${id}`);
+  await expect(page.locator("#essay-text")).toHaveValue("Last words");
+});

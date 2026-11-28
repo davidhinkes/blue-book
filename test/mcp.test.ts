@@ -62,3 +62,46 @@ describe("MCP tools", () => {
     expect(r.content[0]?.text).toContain("may have expired");
   });
 });
+
+describe("MCP transport", () => {
+  const mcp = (init: RequestInit) => exports.default.fetch("https://x/mcp", init);
+  const headers = {
+    "content-type": "application/json",
+    accept: "application/json, text/event-stream",
+  };
+
+  it("initialize handshake returns server info", async () => {
+    const res = await mcp({
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "initialize",
+        params: {
+          protocolVersion: "2025-06-18",
+          capabilities: {},
+          clientInfo: { name: "test", version: "0" },
+        },
+      }),
+    });
+    expect(res.status).toBe(200);
+    const body = await res.json<{ result: { serverInfo: { name: string } } }>();
+    expect(body.result.serverInfo.name).toBe("blue-book");
+  });
+
+  it("notifications/initialized is accepted with 202", async () => {
+    const res = await mcp({
+      method: "POST",
+      headers,
+      body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    });
+    expect(res.status).toBe(202);
+  });
+
+  it.each(["GET", "DELETE"])("%s is 405 (stateless server has no stream or session)", async (m) => {
+    const res = await mcp({ method: m, headers: { accept: "text/event-stream" } });
+    expect(res.status).toBe(405);
+    expect(res.headers.get("allow")).toBe("POST");
+  });
+});
