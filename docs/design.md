@@ -1,6 +1,6 @@
 # Blue Book — Design
 
-Status: **Draft, pending owner approval**
+Status: **Approved by owner, 2026-11-28**
 Last updated: 2026-11-28
 
 This is the canonical design document for Blue Book. Every agent working on
@@ -332,8 +332,7 @@ Accepted risk: it's open. **[owner]** Mitigations that cost almost nothing:
 - **Deploys happen automatically on merge to `main`** via a GitHub Actions
   workflow using a Cloudflare API token stored as a repo secret. The owner
   creates the token and secret once. Agents never handle the token directly.
-  D1 migrations run in the same workflow before the deploy. **[PENDING owner
-  confirmation]**
+  D1 migrations run in the same workflow before the deploy. **[owner]**
 - The connector URL (`https://<worker>.workers.dev/mcp`) is recorded in the
   README once it exists.
 
@@ -380,7 +379,9 @@ coming in a separate document, to be written next.
 
 | Date | Decision | By |
 |---|---|---|
-| 2026-11-28 | Initial design (this document) | owner + design |
+| 2026-11-28 | Initial design (this document) approved | owner + design |
+| 2026-11-28 | Hosting: Cloudflare Workers + D1 (owner has Cloudflare and Railway accounts; Railway is the fallback) | owner |
+| 2026-11-28 | Auto-deploy to production on merge to `main` | owner |
 
 ## 13. Left to the builder
 
