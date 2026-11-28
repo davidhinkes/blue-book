@@ -1,4 +1,5 @@
 import { htmlResponse, layout } from "./html";
+import { deleteExpired } from "./store";
 
 export async function route(
   request: Request,
@@ -24,5 +25,7 @@ export default {
     return route(request, env, new Date());
   },
 
-  async scheduled(_controller, _env, _ctx): Promise<void> {},
+  async scheduled(_controller, env, ctx): Promise<void> {
+    ctx.waitUntil(deleteExpired(env.DB, new Date()));
+  },
 } satisfies ExportedHandler<Env>;
