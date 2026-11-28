@@ -389,8 +389,9 @@ memory. These rules are the shared memory.
 
 ### Development rules
 
-General development rules (code style, testing, commit conventions) are
-coming in a separate document, to be written next.
+General development rules (workflow, code, testing, migrations, when to ask
+the owner) live in [`AGENTS.md`](../AGENTS.md) at the repo root.
+`CLAUDE.md` imports it so Claude Code loads it automatically.
 
 ## 12. Decision log
 
@@ -400,12 +401,13 @@ coming in a separate document, to be written next.
 | 2026-11-28 | Hosting: Cloudflare Workers + D1 (owner has Cloudflare and Railway accounts; Railway is the fallback) | owner |
 | 2026-11-28 | Auto-deploy to production on merge to `main` | owner |
 | 2026-11-28 | Deploy via Cloudflare Workers Builds (per-branch previews); GitHub Actions for checks only | owner |
+| 2026-11-28 | Language: idiomatic TypeScript. Go was considered (owner's preference) but is only reachable on Workers via WebAssembly or paid Containers; staying on Workers won. | owner |
+| 2026-11-28 | Development rules adopted in `AGENTS.md` | owner + design |
 
 ## 13. Left to the builder
 
 - MCP library (§6), subject to working as an authless claude.ai connector.
 - Visual design of the page, within §8's constraints.
 - Rate limiting (§10).
-- Repo layout and tooling (package manager, test framework, lint config).
-  Record the choices in §12.
+- Repo layout. Tooling is set in `AGENTS.md`. Record layout choices in §12.
 - Exact wording of the "before you start" instructions and error messages.
