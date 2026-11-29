@@ -57,9 +57,76 @@ export function renderSubmittedPage(essay: Essay): string {
   );
 }
 
+const HOME_LINK = '<p><a href="/">Go to the Blue Book home page</a></p>';
+
 export function renderNotFoundPage(): string {
   return layout(
     "Not found",
-    "<p>No essay here. The link may be wrong, or the essay may have expired.</p>",
+    `<h1>No essay here</h1>\n<p>The link may be wrong, or the essay may have expired.</p>\n${HOME_LINK}`,
+  );
+}
+
+export function renderPageNotFound(): string {
+  return layout(
+    "Not found",
+    `<h1>Page not found</h1>\n<p>There's nothing at this address.</p>\n${HOME_LINK}`,
+  );
+}
+
+/** Claude's documented custom-connector install link (prefills the Add custom connector dialog). */
+export function installLink(connectorUrl: string): string {
+  const params = new URLSearchParams({
+    modal: "add-custom-connector",
+    connectorName: "Blue Book",
+    connectorUrl,
+  });
+  return `https://claude.ai/customize/connectors?${params.toString().replaceAll("+", "%20")}`;
+}
+
+export function renderLandingPage(origin: string): string {
+  const connectorUrl = `${origin}/mcp`;
+  return layout(
+    "Practice essay writing",
+    `<header class="hero">
+<h1>Write without a safety net.</h1>
+<p class="tagline">Practice essay writing with Claude — no spell check, no autocorrect, no help. Then let Claude review exactly what you wrote.</p>
+</header>
+
+<section class="section">
+<h2>How it works</h2>
+<ol class="steps">
+<li><span>Ask Claude for an essay prompt.</span></li>
+<li><span>Claude gives you a link to a plain writing page with every writing aid turned off.</span></li>
+<li><span>Write, hit <strong>Submit</strong>, then ask Claude to review it — spelling and all.</span></li>
+</ol>
+</section>
+
+<section class="section">
+<h2>Add Blue Book to Claude</h2>
+<div class="card">
+<a class="button-link button-big" href="${escapeHtml(installLink(connectorUrl))}" target="_blank" rel="noopener noreferrer">Add to Claude</a>
+<p class="hint">Opens Claude with Blue Book filled in. Sign in if asked, check the details, and confirm.</p>
+<p class="try">Then start a new chat and say: <q>I want to practice essay writing.</q></p>
+<details class="manual">
+<summary>Button not working? Add it by hand</summary>
+<div class="url-row">
+<input id="connector-url" readonly value="${escapeHtml(connectorUrl)}" aria-label="Connector URL" spellcheck="false">
+<button id="copy-url" type="button">Copy</button>
+</div>
+<span id="copy-status" class="hint" aria-live="polite"></span>
+<p class="hint">In Claude, open <strong>Customize → Connectors</strong>, choose <strong>Add custom connector</strong>, name it Blue Book, paste the URL above, and leave authentication empty.</p>
+</details>
+</div>
+</section>
+
+<section class="section">
+<h2>Good to know</h2>
+<ul class="facts">
+<li>Use a computer with a keyboard, and turn off your device's own autocorrect (on a Mac: System Settings → Keyboard → Text Input).</li>
+<li>No Blue Book account needed — just your Claude account. Essays are deleted after 30 days.</li>
+<li>Anyone with an essay's link can read it, so only share links you mean to.</li>
+</ul>
+</section>`,
+    '<script src="/home.js" defer></script>',
   );
 }

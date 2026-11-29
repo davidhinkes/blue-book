@@ -1,7 +1,13 @@
-import { htmlResponse, layout } from "./html";
+import { htmlResponse } from "./html";
 import { parseEssayId } from "./ids";
 import { handleMcp } from "./mcp";
-import { renderNotFoundPage, renderSubmittedPage, renderWritePage } from "./page";
+import {
+  renderLandingPage,
+  renderNotFoundPage,
+  renderPageNotFound,
+  renderSubmittedPage,
+  renderWritePage,
+} from "./page";
 import { deleteExpired, getEssay } from "./store";
 import { handleSubmit } from "./submit";
 
@@ -9,12 +15,7 @@ export async function route(request: Request, env: Env, now: Date): Promise<Resp
   const url = new URL(request.url);
 
   if (url.pathname === "/" && request.method === "GET") {
-    return htmlResponse(
-      layout(
-        "Welcome",
-        "<p>Blue Book is a distraction-free, aid-free essay page that Claude creates for you. Ask Claude for an essay prompt to get a link.</p>",
-      ),
-    );
+    return htmlResponse(renderLandingPage(url.origin));
   }
 
   if (url.pathname === "/mcp") return handleMcp(request, env, now);
@@ -32,7 +33,7 @@ export async function route(request: Request, env: Env, now: Date): Promise<Resp
     return handleSubmit(request, env, parseEssayId(submitMatch[1] ?? ""), now);
   }
 
-  return htmlResponse(layout("Not found", "<p>Not found.</p>"), 404);
+  return htmlResponse(renderPageNotFound(), 404);
 }
 
 export default {
