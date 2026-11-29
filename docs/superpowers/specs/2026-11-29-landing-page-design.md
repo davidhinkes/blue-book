@@ -17,12 +17,15 @@ with very simple instructions. **[owner]**
   spell check or autocorrect.
 - It shows the three-step flow: ask Claude for a prompt, then write on the
   aid-free page, then ask Claude to review.
-- It gets a friend connected:
-  - a button that opens Claude's connector settings;
-  - the connector URL with a **Copy** button;
-  - the manual steps (Customize → Connectors → Add custom connector → paste
-    URL, no authentication);
-  - a first message to try.
+- It gets a friend connected with one click:
+  - an **Add to Claude** button that opens Claude's "Add custom connector"
+    dialog with Blue Book prefilled, so the friend only signs in if needed and
+    confirms;
+  - a first message to try;
+  - a collapsed fallback, "Button not working? Add it by hand", containing
+    the connector URL with a **Copy** button and the manual steps (Customize →
+    Connectors → Add custom connector → name it Blue Book, paste the URL, no
+    authentication).
 - A short "good to know" section:
   - use a computer with a keyboard, and turn off the device's own autocorrect;
   - no account is needed;
@@ -50,11 +53,11 @@ Sign-up, accounts, analytics, an essay list, marketing copy, a separate site.
 
 ## Decisions
 
-- **Install button:** links to Claude's connector settings
-  (`https://claude.ai/settings/connectors`). A pre-filled "add connector" deep
-  link was reported by a third party but not confirmed in Anthropic's docs. If
-  the owner confirms one, swapping the button's href is a one-line follow-up.
-  **[design call]**
+- **Install button:** uses Claude's documented custom-connector install link
+  ([Directory connectors vs custom connectors → Share an install link](https://claude.com/docs/connectors/building/directory-vs-custom)):
+  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Blue%20Book&connectorUrl=<percent-encoded origin + /mcp>`.
+  Claude shows the dialog prefilled with an "external link" notice, and the
+  user must confirm. The link only prefills the form. **[owner]**
 - **Copy button:** `public/home.js`, a plain script. The CSP forbids inline
   scripts. Without JavaScript, the URL is still visible and selectable.
   **[design call]**

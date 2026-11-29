@@ -15,8 +15,10 @@
 - No inline scripts or styles. The CSP stays as it is (`script-src 'self'; style-src 'self'`).
 - All text is escaped. The origin is escaped too, even though it comes from the request URL.
 - The connector URL shown is `${new URL(request.url).origin}/mcp`, never hardcoded.
-- The install button's href is `https://claude.ai/settings/connectors` and opens in a new tab with `rel="noopener noreferrer"`.
-- Exact copy for the manual steps: "In Claude, open **Customize → Connectors**, choose **Add custom connector**, paste the URL above, and leave authentication empty." Exact first message to try: "I want to practice essay writing."
+- The install button is labeled "Add to Claude". Its href is `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Blue%20Book&connectorUrl=${encodeURIComponent(origin + "/mcp")}`, HTML-escaped in the attribute (`&` → `&amp;`). It opens in a new tab with `rel="noopener noreferrer"`.
+- The hint under the button reads "Opens Claude with Blue Book filled in. Sign in if asked, check the details, and confirm."
+- The manual fallback is a `<details class="manual">` with the summary "Button not working? Add it by hand". It contains the URL input, Copy, and the manual-steps text.
+- Exact copy for the manual steps: "In Claude, open **Customize → Connectors**, choose **Add custom connector**, name it Blue Book, paste the URL above, and leave authentication empty." Exact first message to try: "I want to practice essay writing."
 - The good-to-know section includes, verbatim, "Essays are deleted after 30 days." and "Anyone with an essay's link can read it, so only share links you mean to."
 - Light and dark mode must both read well, using the existing CSS variables.
 
@@ -55,7 +57,9 @@ PR title: `feat: landing page with Claude setup instructions`
 it("landing page shows connector URL for the serving origin", async () => {
   const html = await (await exports.default.fetch("https://x/")).text();
   expect(html).toContain('value="https://x/mcp"');
-  expect(html).toContain('href="https://claude.ai/settings/connectors"');
+  expect(html).toContain('href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Blue%20Book&amp;connectorUrl=https%3A%2F%2Fx%2Fmcp"');
+  expect(html).toContain(">Add to Claude<");
+  expect(html).toContain("Button not working? Add it by hand");
   expect(html).toContain("Add custom connector");
   expect(html).toContain("I want to practice essay writing.");
   expect(html).toContain("Essays are deleted after 30 days.");
@@ -75,9 +79,9 @@ Keep the existing `escapeHtml` test.
 
 - [ ] **Step 2: Run them.** Run `npm test`. Expected: the new assertions FAIL.
 - [ ] **Step 3: Implement `renderLandingPage`, the route changes and the home links.** Sections, in order:
-  1. Hero: the title "Blue Book", plus one line: "Practice essay writing with Claude — no spell check, no autocorrect, no help."
+  1. Hero: the headline "Write without a safety net.", plus the tagline "Practice essay writing with Claude — no spell check, no autocorrect, no help. Then let Claude review exactly what you wrote." Match the approved mockup: `.hero`, `.steps` with numbered circles, `.card`, `.button-link.button-big`, `.manual`, `.url-row`, `.hint`, `.facts`
   2. "How it works": three numbered steps.
-  3. "Add Blue Book to Claude": the button, the URL input with Copy, the manual steps, and the first message to try.
+  3. "Add Blue Book to Claude": the Add to Claude button with its hint, the first message to try, and the collapsed manual fallback (URL input with Copy, plus the manual steps).
   4. "Good to know": the list from the spec.
 
   Copy:
@@ -91,6 +95,7 @@ Keep the existing `escapeHtml` test.
 test("copy button copies the connector URL", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
+  await page.locator("details.manual summary").click();
   await page.locator("#copy-url").click();
   await expect(page.locator("#copy-status")).toHaveText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("http://localhost:8787/mcp");
@@ -99,6 +104,7 @@ test("copy falls back to selecting the URL when the clipboard is unavailable", a
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("denied")) } }); });
   await page.goto("/");
+  await page.locator("details.manual summary").click();
   await page.locator("#copy-url").click();
   await expect(page.locator("#copy-status")).toHaveText("Press Ctrl/⌘+C to copy");
   expect(await page.evaluate(() => { const i = document.getElementById("connector-url") as HTMLInputElement; return [i.selectionStart, i.selectionEnd, i.value.length]; }))
