@@ -102,6 +102,25 @@ export function renderLandingPage(origin: string): string {
 </section>
 
 <section class="section">
+<h2>What a review looks like</h2>
+<div class="example">
+<figure class="example-card">
+<figcaption>You wrote</figcaption>
+<p class="example-essay">Every summer we drove to my grandmothers cabin by the lake. I would recieve a list of chores, but their was always time to swim untill the sun went down.</p>
+</figure>
+<figure class="example-card">
+<figcaption>Claude's review</figcaption>
+<ul class="example-review">
+<li><strong>Spelling:</strong> “recieve” → “receive”, “untill” → “until”.</li>
+<li><strong>Grammar:</strong> “their was” → “there was”; “grandmothers” → “grandmother's”.</li>
+<li><strong>What works:</strong> the lake and the chores put the reader right there. Next, add one sensory detail. What did the water feel like?</li>
+</ul>
+</figure>
+</div>
+<p class="hint">Example. Claude's real feedback depends on your essay and on what you ask it to focus on.</p>
+</section>
+
+<section class="section">
 <h2>Add Blue Book to Claude</h2>
 <div class="card">
 <a class="button-link button-big" href="${escapeHtml(installLink(connectorUrl))}" target="_blank" rel="noopener noreferrer">Add to Claude</a>

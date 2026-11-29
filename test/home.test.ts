@@ -41,6 +41,22 @@ describe("landing page", () => {
   });
 });
 
+describe("sample review", () => {
+  it("shows a labeled example of an essay and Claude's review, between how-it-works and setup", async () => {
+    const html = await (await get("/")).text();
+    expect(html).toContain("What a review looks like");
+    expect(html).toContain("You wrote");
+    expect(html).toContain("Claude's review");
+    expect(html).toContain("recieve");
+    expect(html).toContain("Example");
+    const howItWorks = html.indexOf("How it works");
+    const example = html.indexOf("What a review looks like");
+    const setup = html.indexOf("Add Blue Book to Claude");
+    expect(howItWorks).toBeLessThan(example);
+    expect(example).toBeLessThan(setup);
+  });
+});
+
 describe("fallbacks link home", () => {
   it("unknown path is 404 with a link home", async () => {
     const res = await get("/nope");
