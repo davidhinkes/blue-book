@@ -17,6 +17,10 @@ with very simple instructions. **[owner]**
   spell check or autocorrect.
 - It shows the three-step flow: ask Claude for a prompt, then write on the
   aid-free page, then ask Claude to review.
+- A labeled example review, between "How it works" and setup. It shows a few
+  lines of a student essay with misspellings next to an excerpt of Claude's
+  feedback (spelling, grammar, what works), so friends see the payoff before
+  installing. It's marked as an example. **[owner]**
 - It gets a friend connected with one click:
   - an **Add to Claude** button that opens Claude's "Add custom connector"
     dialog with Blue Book prefilled, so the friend only signs in if needed and
